@@ -25,10 +25,12 @@ export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   awayframes: "Awayframes",
   "big-moon-ranch": "Big Moon Ranch",
   "bison-ridge-retreat": "Bison Ridge Retreat",
+  "cabin-collective": "Cabin Collective",
   "columbia-gorge-getaways": "Columbia Gorge Getaways",
   "endless-stays": "Endless Stays",
   "evergreen-cabins": "Evergreen Cabins",
   flohom: "Flohom",
+  glasscombe: "Glasscombe",
   "green-springs-inn": "Green Springs Inn",
   "hgm-client": "HGM Client",
   "hiawassee-glamping": "Hiawassee Glamping",
@@ -58,6 +60,7 @@ export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   "three-suns-cabins": "Three Suns Cabins",
   "treetop-escapes": "Treetop Escapes",
   "tuxedo-falls": "Tuxedo Falls",
+  "walden-retreats": "Walden Retreats",
 };
 
 export function toMonthKey(year: number | string, month: number | string): string {

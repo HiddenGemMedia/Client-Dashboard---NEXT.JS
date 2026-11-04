@@ -644,10 +644,10 @@ const META_ADS_DWELL_HOLD_FROM_MONTH_KEY = "2026-07";
 // The latest month's Meta Ads data is admin-only until it is released: client
 // sessions see the "Report Coming Soon" placeholder for any month at or after
 // this key, regardless of whether dashboard_meta_ads rows exist yet, while
-// admins see the real report. September 2026 was released by moving this to
-// 2026-10. Bump it forward (or remove the check below) again once the next
+// admins see the real report. October 2026 was released by moving this to
+// 2026-11. Bump it forward (or remove the check below) again once the next
 // month is ready to show clients. Only affects the Meta Ads view.
-const META_ADS_CLIENT_HOLD_FROM_MONTH_KEY = "2026-10";
+const META_ADS_CLIENT_HOLD_FROM_MONTH_KEY = "2026-11";
 
 /**
  * Builds the entire Meta Ads view model in one shot, mirroring renderMetaView() +
