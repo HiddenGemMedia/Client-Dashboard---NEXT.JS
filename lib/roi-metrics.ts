@@ -595,7 +595,9 @@ export function buildRoiViewModel(
   const allRoiMonths = buildRoiMetrics(getAllRoiMonthKeys(roiRows), roiRows);
 
   if (!roiMonths.length) {
-    return buildEmptyViewModel(clientName, selectedMonth);
+    // A client with no performance rows at all (onboarded from Meta Ads data
+    // first) gets the "gathering your data" message rather than a page of zeros.
+    return buildEmptyViewModel(clientName, selectedMonth, roiRows.length === 0);
   }
 
   const metaSpendRows = buildMinimalMetaSpendRows(metaRows, roiMonths.map((m) => m.key));

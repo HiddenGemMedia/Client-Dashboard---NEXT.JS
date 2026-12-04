@@ -61,6 +61,7 @@ export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   "sunapee-stays": "Sunapee Stays",
   "t-berg-falls": "Tàberg Falls",
   "the-cohost-company": "The Cohost Company",
+  "the-preserve": "The Preserve",
   "three-suns-cabins": "Three Suns Cabins",
   "treetop-escapes": "Treetop Escapes",
   "tuxedo-falls": "Tuxedo Falls",

@@ -9,7 +9,7 @@ import {
   type RoiAnalysis,
 } from "@/lib/server/data";
 import { getClientAccessCodes } from "@/lib/server/admin-clients";
-import { getClientMonthBounds, type Client, type PerformanceWorkbook } from "@/lib/roi-model";
+import { CLIENT_DISPLAY_NAMES, getClientMonthBounds, titleCaseSlug, type Client, type PerformanceWorkbook } from "@/lib/roi-model";
 import { DASHBOARD_CONFIG } from "@/lib/config";
 
 export type DashboardBootstrap = {
@@ -56,6 +56,18 @@ export async function loadDashboardBootstrap({
   const mergedWorkbook: PerformanceWorkbook = Object.keys(metaRowsByClientSlug).length
     ? { ...workbook, metaRowsByClientSlug }
     : workbook;
+
+  // Clients onboarded from Meta Ads data before they have a performance-sheet
+  // tab. The client list is otherwise built from dashboard_performance only.
+  // Remove a slug once its performance rows exist.
+  const META_ONLY_CLIENT_SLUGS = ["the-preserve"];
+  META_ONLY_CLIENT_SLUGS.forEach((slug) => {
+    if (metaRowsByClientSlug[slug]?.length && !mergedWorkbook.clients.some((client) => client.slug === slug)) {
+      mergedWorkbook.clients = [...mergedWorkbook.clients, { slug, name: CLIENT_DISPLAY_NAMES[slug] || titleCaseSlug(slug) }].sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+    }
+  });
 
   let availableClients = mergedWorkbook.clients;
   if (isAdmin) {
