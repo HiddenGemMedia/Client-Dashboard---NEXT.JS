@@ -20,6 +20,7 @@ export type PerformanceWorkbook = {
 // to a title-cased version of the slug.
 export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   "american-river": "American River Resort",
+  "arca-boutique-hotel": "Arca Boutique Hotel",
   "asheville-river-cabins": "Asheville River Cabins",
   away2pa: "Away2PA",
   awayframes: "Awayframes",
@@ -27,10 +28,12 @@ export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   "bison-ridge-retreat": "Bison Ridge Retreat",
   "cabin-collective": "Cabin Collective",
   "columbia-gorge-getaways": "Columbia Gorge Getaways",
+  "dunya-camp": "Dunya Camp",
   "endless-stays": "Endless Stays",
   "evergreen-cabins": "Evergreen Cabins",
   flohom: "Flohom",
   glasscombe: "Glasscombe",
+  "gooseberry-lodges": "Gooseberry Lodges",
   "green-springs-inn": "Green Springs Inn",
   "hgm-client": "HGM Client",
   "hiawassee-glamping": "Hiawassee Glamping",
@@ -38,6 +41,7 @@ export const CLIENT_DISPLAY_NAMES: Record<string, string> = {
   "inspired-retreats": "Inspired Retreats",
   "little-river-landing": "Little River Landing",
   myrinn: "Myrinn",
+  "nine-pines-retreats": "Nine Pines Retreats",
   "nature-nooks": "Nature Nooks",
   "north-star-lodge-resort": "North Star Lodge & Resort",
   "oak-ember": "Oak & Ember",
