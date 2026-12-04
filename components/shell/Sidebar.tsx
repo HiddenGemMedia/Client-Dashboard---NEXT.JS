@@ -21,7 +21,7 @@ export function Sidebar({ mobileOpen, onNavigate }: { mobileOpen: boolean; onNav
   // buildRoiViewModel's own hold is the real gate; this just keeps the picker
   // from offering a month that would show "Report Coming Soon" anyway. Keep
   // this value in sync with lib/roi-metrics.ts.
-  const ROI_CLIENT_HOLD_FROM_MONTH_KEY = "2026-11";
+  const ROI_CLIENT_HOLD_FROM_MONTH_KEY = "2026-12";
   const availableMonths = useMemo(() => {
     const months = getAllMonthKeys(workbook, state.pendingClientSlug);
     return state.isAdmin ? months : months.filter((month) => month < ROI_CLIENT_HOLD_FROM_MONTH_KEY);

@@ -460,6 +460,19 @@ function findBestAnalysisEntry<T>(store: Record<string, T> | undefined, selected
  */
 export const CURRENT_MONTH_TAKEAWAYS_PREFIX = "current:";
 
+/**
+ * The "current:YYYY-MM" entry for the selected month, or else the latest one
+ * before it, so a month with no takeaways of its own (e.g. one sheet still
+ * missing) never falls back to the old 3-month text.
+ */
+export function findCurrentMonthEntry<T>(store: Record<string, T> | undefined, selectedMonth: string): T | null {
+  if (!store) return null;
+  const keys = Object.keys(store)
+    .filter((k) => k.startsWith(CURRENT_MONTH_TAKEAWAYS_PREFIX) && k.slice(CURRENT_MONTH_TAKEAWAYS_PREFIX.length) <= selectedMonth)
+    .sort();
+  return keys.length ? store[keys[keys.length - 1]] : null;
+}
+
 export function getMetaAnalysisEntry(
   metaAnalysis: MetaAnalysis,
   clientSlug: string,
@@ -468,8 +481,7 @@ export function getMetaAnalysisEntry(
 ): MetaAnalysisPeriod | null {
   const clientData = metaAnalysis[clientSlug];
   if (!clientData || !clientData.meta) return null;
-  const current = preferCurrentMonth ? clientData.meta[CURRENT_MONTH_TAKEAWAYS_PREFIX + selectedMonth] : undefined;
-  return current || findBestAnalysisEntry(clientData.meta, selectedMonth);
+  return (preferCurrentMonth && findCurrentMonthEntry(clientData.meta, selectedMonth)) || findBestAnalysisEntry(clientData.meta, selectedMonth);
 }
 
 // ---------------------------------------------------------------------------
@@ -644,10 +656,10 @@ const META_ADS_DWELL_HOLD_FROM_MONTH_KEY = "2026-07";
 // The latest month's Meta Ads data is admin-only until it is released: client
 // sessions see the "Report Coming Soon" placeholder for any month at or after
 // this key, regardless of whether dashboard_meta_ads rows exist yet, while
-// admins see the real report. October 2026 was released by moving this to
-// 2026-11. Bump it forward (or remove the check below) again once the next
+// admins see the real report. November 2026 was released by moving this to
+// 2026-12. Bump it forward (or remove the check below) again once the next
 // month is ready to show clients. Only affects the Meta Ads view.
-const META_ADS_CLIENT_HOLD_FROM_MONTH_KEY = "2026-11";
+const META_ADS_CLIENT_HOLD_FROM_MONTH_KEY = "2026-12";
 
 /**
  * Builds the entire Meta Ads view model in one shot, mirroring renderMetaView() +

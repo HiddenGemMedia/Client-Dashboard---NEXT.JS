@@ -30,6 +30,7 @@ import {
 } from "./format";
 import { buildCurrencyAxisBounds, buildTrendAxisBounds, paddedAxisBounds, roiSharedAxis } from "./chart-utils";
 import { peakBadge, trendBadge } from "./tone";
+import { findCurrentMonthEntry } from "./meta-model";
 
 export type RoiMonth = {
   key: string;
@@ -562,9 +563,9 @@ const WEBSITE_TRAFFIC_NA_MONTHS: Record<string, string[]> = {
 // hold as Meta Ads: client sessions see the "Report Coming Soon" placeholder
 // for any month at or after this key, regardless of whether
 // dashboard_performance rows exist yet, while admins see the real dashboard.
-// October 2026 was released by moving this to 2026-11. Bump it forward (or
+// November 2026 was released by moving this to 2026-12. Bump it forward (or
 // remove the check below) again once the next month is ready to show clients.
-const ROI_CLIENT_HOLD_FROM_MONTH_KEY = "2026-11";
+const ROI_CLIENT_HOLD_FROM_MONTH_KEY = "2026-12";
 
 /**
  * Builds the entire ROI view model in one shot, mirroring renderRoiDashboard() +
@@ -917,9 +918,8 @@ function findBestAnalysisEntry<T>(store: Record<string, T> | undefined, selected
 function getRoiAnalysisEntry(roiAnalysis: RoiAnalysis, clientSlug: string, selectedMonth: string, preferCurrentMonth = false) {
   const clientData = roiAnalysis[clientSlug];
   if (!clientData || !clientData.roi) return null;
-  // "current:YYYY-MM" = takeaways about the report month alone (see CURRENT_MONTH_TAKEAWAYS_PREFIX in lib/meta-model.ts).
-  const current = preferCurrentMonth ? clientData.roi[`current:${selectedMonth}`] : undefined;
-  return current || findBestAnalysisEntry(clientData.roi, selectedMonth);
+  // "current:YYYY-MM" = takeaways about the report month alone (see findCurrentMonthEntry in lib/meta-model.ts).
+  return (preferCurrentMonth && findCurrentMonthEntry(clientData.roi, selectedMonth)) || findBestAnalysisEntry(clientData.roi, selectedMonth);
 }
 
 // Re-exported for convenience so section components can build ApexCharts
